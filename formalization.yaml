@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The F3 triangle with at most six private triples in Erdős Problem 19"
+  description: >-
+    A Lean formalization of proper line colouring for order-15 linear spaces
+    with exactly three quintets, no longer line, and three distinct pairwise
+    intersection points. When at most six triples meet all three private
+    point groups, the lines admit a proper colouring in fifteen colours.
+  authors: ["Nicolás Iglesias García"]
+  responsible_maintainers: ["Nicolás Iglesias García"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05B25"]
+
+sources:
+  - title: "F3 triangle: all exterior counts for zero through six private triples"
+    authors: ["Nicolás Iglesias García"]
+    type: "written proof"
+    location: "https://raw.githubusercontent.com/nicogarrr/erdos-19-efl-n15/40cc4556dffb614424bf3be5d169d00de42425f2/appendices/n15-f3-triangle-interior-39/f3-T0-through-T6-proof-audit.md"
+    relationship: "adapts"
+    note: "The same finite geometry and colouring scope are proved with Lean-checked certificates and a separate empty-core coefficient proof."
+    license: "MIT"
+
+status:
+  scope: >-
+    The advertised theorem proves the complete line colouring for zero to six
+    private triples in the distinct-intersection F3 triangle. The included
+    results for seven through nine private triples only colour a subfamily.
+    No complete result is claimed for those counts, other intersection
+    patterns, configurations with four quintets, or Erdős Problem 19 as a whole.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EFLF3.f3_triangle_low"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "n/a"
+      tool_setup: "AI-assisted Lean development; Lean 4.37.1, Mathlib, Lake, and kernel-checked finite certificates."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux build environment"
+      prompting_notes: "The formalization was asked to keep the geometric hypotheses, prove the colouring cuts, and remove trusted computational shortcuts."
+  spend_usd: "not tracked"
+  notes: "The informal proof and certificates were used as mathematical guidance; all advertised Lean results were checked by the Lean kernel."
+
+fidelity:
+  divergences: >-
+    The mathematical statement over zero through six private triples is
+    unchanged. The Lean proof uses a labelled finite census with explicit
+    certificates and a checked empty-core polynomial coefficient where the
+    written proof references separate finite verifiers. The types encode the
+    fifteen points as Fin 15 and use a fixed colour palette of Fin 15.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The advertised theorem was checked in Lean and its axioms inspected. No independent review of this formalization is claimed."
+
+alignment:
+  namespace: "EFLF3"
+  statements:
+    - source: "F3 triangle: all exterior counts for zero through six private triples"
+      lean: "EFLF3.f3_triangle_low"
+      module: "Solution"
+      status: "proved"
+      note: "The bound T ≤ 6 includes the separately proved empty-private-core case."
+
+acknowledgements: "Lean, Mathlib, and the author of the cited source and accompanying finite verifiers."
